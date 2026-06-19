@@ -13,6 +13,7 @@ import { Route as TabletsRouteImport } from './routes/tablets'
 import { Route as SmartphonesRouteImport } from './routes/smartphones'
 import { Route as LaptopsRouteImport } from './routes/laptops'
 import { Route as GamingRouteImport } from './routes/gaming'
+import { Route as CartRouteImport } from './routes/cart'
 import { Route as AccessoriesRouteImport } from './routes/accessories'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
@@ -37,6 +38,11 @@ const GamingRoute = GamingRouteImport.update({
   path: '/gaming',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccessoriesRoute = AccessoriesRouteImport.update({
   id: '/accessories',
   path: '/accessories',
@@ -56,6 +62,7 @@ const ProductSlugRoute = ProductSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accessories': typeof AccessoriesRoute
+  '/cart': typeof CartRoute
   '/gaming': typeof GamingRoute
   '/laptops': typeof LaptopsRoute
   '/smartphones': typeof SmartphonesRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accessories': typeof AccessoriesRoute
+  '/cart': typeof CartRoute
   '/gaming': typeof GamingRoute
   '/laptops': typeof LaptopsRoute
   '/smartphones': typeof SmartphonesRoute
@@ -75,6 +83,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/accessories': typeof AccessoriesRoute
+  '/cart': typeof CartRoute
   '/gaming': typeof GamingRoute
   '/laptops': typeof LaptopsRoute
   '/smartphones': typeof SmartphonesRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/accessories'
+    | '/cart'
     | '/gaming'
     | '/laptops'
     | '/smartphones'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/accessories'
+    | '/cart'
     | '/gaming'
     | '/laptops'
     | '/smartphones'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/accessories'
+    | '/cart'
     | '/gaming'
     | '/laptops'
     | '/smartphones'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccessoriesRoute: typeof AccessoriesRoute
+  CartRoute: typeof CartRoute
   GamingRoute: typeof GamingRoute
   LaptopsRoute: typeof LaptopsRoute
   SmartphonesRoute: typeof SmartphonesRoute
@@ -151,6 +164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GamingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/accessories': {
       id: '/accessories'
       path: '/accessories'
@@ -178,6 +198,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccessoriesRoute: AccessoriesRoute,
+  CartRoute: CartRoute,
   GamingRoute: GamingRoute,
   LaptopsRoute: LaptopsRoute,
   SmartphonesRoute: SmartphonesRoute,
