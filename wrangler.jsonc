@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "jydes-digital-hub",
+  "name": "jydes-digital-hubb",
   "main": "dist/server/server.js",
   "compatibility_date": "2026-06-19",
   "compatibility_flags": ["nodejs_compat"],
