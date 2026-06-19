@@ -51,7 +51,12 @@ export type Product = {
   highlights: string[];
 };
 
-const inWeek = (d = 7) => new Date(Date.now() + d * 86400000).toISOString();
+// Stable far-future dates for SSR consistency
+const DEAL_2D = "2026-12-21T23:59:59Z";
+const DEAL_1W = "2026-12-26T23:59:59Z";
+const DEAL_3D = "2026-12-22T23:59:59Z";
+const DEAL_5D = "2026-12-24T23:59:59Z";
+const inWeek = (_d = 7) => DEAL_1W;
 
 export const products: Product[] = [
   {
