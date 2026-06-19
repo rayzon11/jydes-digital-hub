@@ -13,6 +13,7 @@ import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as TabletsRouteImport } from './routes/tablets'
 import { Route as SmartphonesRouteImport } from './routes/smartphones'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as MobileAppRouteImport } from './routes/mobile-app'
 import { Route as LaptopsRouteImport } from './routes/laptops'
 import { Route as GamingRouteImport } from './routes/gaming'
 import { Route as DealsRouteImport } from './routes/deals'
@@ -44,6 +45,11 @@ const SmartphonesRoute = SmartphonesRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MobileAppRoute = MobileAppRouteImport.update({
+  id: '/mobile-app',
+  path: '/mobile-app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LaptopsRoute = LaptopsRouteImport.update({
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/deals': typeof DealsRoute
   '/gaming': typeof GamingRoute
   '/laptops': typeof LaptopsRoute
+  '/mobile-app': typeof MobileAppRoute
   '/search': typeof SearchRoute
   '/smartphones': typeof SmartphonesRoute
   '/tablets': typeof TabletsRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/deals': typeof DealsRoute
   '/gaming': typeof GamingRoute
   '/laptops': typeof LaptopsRoute
+  '/mobile-app': typeof MobileAppRoute
   '/search': typeof SearchRoute
   '/smartphones': typeof SmartphonesRoute
   '/tablets': typeof TabletsRoute
@@ -156,6 +164,7 @@ export interface FileRoutesById {
   '/deals': typeof DealsRoute
   '/gaming': typeof GamingRoute
   '/laptops': typeof LaptopsRoute
+  '/mobile-app': typeof MobileAppRoute
   '/search': typeof SearchRoute
   '/smartphones': typeof SmartphonesRoute
   '/tablets': typeof TabletsRoute
@@ -176,6 +185,7 @@ export interface FileRouteTypes {
     | '/deals'
     | '/gaming'
     | '/laptops'
+    | '/mobile-app'
     | '/search'
     | '/smartphones'
     | '/tablets'
@@ -194,6 +204,7 @@ export interface FileRouteTypes {
     | '/deals'
     | '/gaming'
     | '/laptops'
+    | '/mobile-app'
     | '/search'
     | '/smartphones'
     | '/tablets'
@@ -212,6 +223,7 @@ export interface FileRouteTypes {
     | '/deals'
     | '/gaming'
     | '/laptops'
+    | '/mobile-app'
     | '/search'
     | '/smartphones'
     | '/tablets'
@@ -231,6 +243,7 @@ export interface RootRouteChildren {
   DealsRoute: typeof DealsRoute
   GamingRoute: typeof GamingRoute
   LaptopsRoute: typeof LaptopsRoute
+  MobileAppRoute: typeof MobileAppRoute
   SearchRoute: typeof SearchRoute
   SmartphonesRoute: typeof SmartphonesRoute
   TabletsRoute: typeof TabletsRoute
@@ -266,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mobile-app': {
+      id: '/mobile-app'
+      path: '/mobile-app'
+      fullPath: '/mobile-app'
+      preLoaderRoute: typeof MobileAppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/laptops': {
@@ -367,6 +387,7 @@ const rootRouteChildren: RootRouteChildren = {
   DealsRoute: DealsRoute,
   GamingRoute: GamingRoute,
   LaptopsRoute: LaptopsRoute,
+  MobileAppRoute: MobileAppRoute,
   SearchRoute: SearchRoute,
   SmartphonesRoute: SmartphonesRoute,
   TabletsRoute: TabletsRoute,
