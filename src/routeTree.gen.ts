@@ -9,38 +9,155 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TabletsRouteImport } from './routes/tablets'
+import { Route as SmartphonesRouteImport } from './routes/smartphones'
+import { Route as LaptopsRouteImport } from './routes/laptops'
+import { Route as GamingRouteImport } from './routes/gaming'
+import { Route as AccessoriesRouteImport } from './routes/accessories'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 
+const TabletsRoute = TabletsRouteImport.update({
+  id: '/tablets',
+  path: '/tablets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SmartphonesRoute = SmartphonesRouteImport.update({
+  id: '/smartphones',
+  path: '/smartphones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LaptopsRoute = LaptopsRouteImport.update({
+  id: '/laptops',
+  path: '/laptops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamingRoute = GamingRouteImport.update({
+  id: '/gaming',
+  path: '/gaming',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessoriesRoute = AccessoriesRouteImport.update({
+  id: '/accessories',
+  path: '/accessories',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductSlugRoute = ProductSlugRouteImport.update({
+  id: '/product/$slug',
+  path: '/product/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/accessories': typeof AccessoriesRoute
+  '/gaming': typeof GamingRoute
+  '/laptops': typeof LaptopsRoute
+  '/smartphones': typeof SmartphonesRoute
+  '/tablets': typeof TabletsRoute
+  '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/accessories': typeof AccessoriesRoute
+  '/gaming': typeof GamingRoute
+  '/laptops': typeof LaptopsRoute
+  '/smartphones': typeof SmartphonesRoute
+  '/tablets': typeof TabletsRoute
+  '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/accessories': typeof AccessoriesRoute
+  '/gaming': typeof GamingRoute
+  '/laptops': typeof LaptopsRoute
+  '/smartphones': typeof SmartphonesRoute
+  '/tablets': typeof TabletsRoute
+  '/product/$slug': typeof ProductSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/accessories'
+    | '/gaming'
+    | '/laptops'
+    | '/smartphones'
+    | '/tablets'
+    | '/product/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/accessories'
+    | '/gaming'
+    | '/laptops'
+    | '/smartphones'
+    | '/tablets'
+    | '/product/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/accessories'
+    | '/gaming'
+    | '/laptops'
+    | '/smartphones'
+    | '/tablets'
+    | '/product/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccessoriesRoute: typeof AccessoriesRoute
+  GamingRoute: typeof GamingRoute
+  LaptopsRoute: typeof LaptopsRoute
+  SmartphonesRoute: typeof SmartphonesRoute
+  TabletsRoute: typeof TabletsRoute
+  ProductSlugRoute: typeof ProductSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tablets': {
+      id: '/tablets'
+      path: '/tablets'
+      fullPath: '/tablets'
+      preLoaderRoute: typeof TabletsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/smartphones': {
+      id: '/smartphones'
+      path: '/smartphones'
+      fullPath: '/smartphones'
+      preLoaderRoute: typeof SmartphonesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/laptops': {
+      id: '/laptops'
+      path: '/laptops'
+      fullPath: '/laptops'
+      preLoaderRoute: typeof LaptopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gaming': {
+      id: '/gaming'
+      path: '/gaming'
+      fullPath: '/gaming'
+      preLoaderRoute: typeof GamingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accessories': {
+      id: '/accessories'
+      path: '/accessories'
+      fullPath: '/accessories'
+      preLoaderRoute: typeof AccessoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +165,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/product/$slug': {
+      id: '/product/$slug'
+      path: '/product/$slug'
+      fullPath: '/product/$slug'
+      preLoaderRoute: typeof ProductSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccessoriesRoute: AccessoriesRoute,
+  GamingRoute: GamingRoute,
+  LaptopsRoute: LaptopsRoute,
+  SmartphonesRoute: SmartphonesRoute,
+  TabletsRoute: TabletsRoute,
+  ProductSlugRoute: ProductSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -4,7 +4,7 @@ import {
   ShoppingCart, Heart, GitCompare, Truck, ShieldCheck, RotateCcw, Check,
   Minus, Plus, ChevronRight, Share2, Zap,
 } from "lucide-react";
-import { findProduct, products } from "@/data/catalog";
+import { findProduct, products, type Product } from "@/data/catalog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/product/$slug")({
 });
 
 function ProductPage() {
-  const { product } = Route.useLoaderData();
+  const { product } = Route.useLoaderData() as { product: Product };
   const [activeImg, setActiveImg] = useState(0);
   const [qty, setQty] = useState(1);
   const [color, setColor] = useState(product.variants?.find((v) => v.type === "color")?.values[0]);
@@ -226,7 +226,7 @@ function ProductPage() {
               <div className="overflow-hidden rounded-xl border border-border">
                 <table className="w-full text-sm">
                   <tbody>
-                    {Object.entries(product.specs).map(([k, v], i) => (
+                    {(Object.entries(product.specs) as [string, string][]).map(([k, v], i) => (
                       <tr key={k} className={i % 2 ? "bg-muted/40" : ""}>
                         <td className="w-1/3 px-4 py-3 font-medium text-muted-foreground">{k}</td>
                         <td className="px-4 py-3">{v}</td>
