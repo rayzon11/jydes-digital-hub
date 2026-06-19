@@ -7,6 +7,7 @@ export function FlashCountdown({ endsAt, className = "" }: { endsAt: string; cla
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
+  const end = new Date(endsAt).getTime();
   const diff = now === null ? 0 : Math.max(0, end - now);
   const d = Math.floor(diff / 86400000);
   const h = Math.floor((diff / 3600000) % 24);
