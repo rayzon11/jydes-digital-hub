@@ -32,7 +32,7 @@ const cols = [
     links: [
       { to: "/contact", label: "About Us" },
       { to: "/brands", label: "Brands" },
-      { to: "/contact", label: "Stores" },
+      { to: "/mobile-app", label: "Mobile App" },
       { to: "/contact", label: "Careers" },
       { to: "/contact", label: "Press" },
       { to: "/contact", label: "Sustainability" },
